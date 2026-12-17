@@ -23,3 +23,9 @@ hand-reload gun from empty to full with the off hand, right- and left-handed, th
 Dual-wield reloads (2026-12-16, rig gs_dualreload): the Reload button now answers QuestZDoom's three reload buttons
 (BT_RELOAD, BT_MAINHANDRELOAD, BT_OFFHANDRELOAD) as WoS does. With a gun in each hand one press reloads both (AK47s 0 -> 30
 each); the Flick Down gesture reloads only the gun that flicked (off-hand AK 0 -> 30, main left at 0).
+
+Gun Look (2026-12-16, owner: cube models as a menu option, maximum detail): tools/cube_guns.py makes every gun of cubes from
+Blood's own pickup voxels (ZBloody Hell's KVX, read from the pk3 at build time): each voxel split 64 ways with its outside
+edges rounded, every colour kept. Faces: Tommy Gun 24910, Incinerator 11616, Tesla 6908, Sawed Off 6619, Flare Gun 5033.
+build.py builds the cube tree and merges it in (tools/lib/lookmerge.py, sprites QZ + the gun's two letters); gun.zs CheckLook,
+rsqbl_look. Rig robot, both hands: Sawed Off 0 -> 2 and Tommy Gun 0 -> 50 by hand in both looks (robot_bl_orig, robot_bl_cube).

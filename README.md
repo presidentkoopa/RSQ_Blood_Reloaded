@@ -7,6 +7,14 @@ Load order: `_Blood_0a_ZBloody_Hell.wad`, `_Blood_0b_ZBloody_Hell_v1915.pk3`, `_
 `_Blood_0d_ZBloody_Hell_Patch.pk3`, then `pk3/RSQ_Blood_Reloaded_0.1.pk3`, then any RSQ series mods. Ermac's VR weapons
 pack is not needed: this set carries its own copies of his meshes.
 
+## Gun Look
+
+Gun Look, at the top of the options menu, switches every gun between its own model and a cube gun made from Blood's own
+pickup voxels (Monolith's, as ZBloody Hell ships them), each voxel split 64 ways with its edges rounded and every colour
+kept. Both looks are in the one pk3 and each reloads against its own measurements; a gun changes look when the off hand
+is empty and it is not firing. `tools/cube_guns.py` makes the meshes (`meshes/cube/`), reading the voxels from the parent
+pk3 (`BLOOD_PK3`); `python3 tools/build.py` builds the cube tree too and merges it in (`tools/lib/lookmerge.py`).
+
 ## The guns (0.1)
 
 | Blood weapon | In VR | Reload | Alt |
