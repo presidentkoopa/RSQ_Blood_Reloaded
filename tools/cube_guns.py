@@ -21,7 +21,7 @@ forge.NOISE = 0.0
 BLOOD = os.environ.get('BLOOD_PK3', '/home/claude/src/blood_zip/_Blood_0b_ZBloody_Hell_v1915.pk3')
 OUT = os.path.join(REPO, 'meshes', 'cube')
 COLOURS = None		# every colour Blood's voxels use: maximum detail (owner, 2026-12-16)
-PASSES = 2			# each pass splits every voxel in 8 with its outside edges rounded (a 3D Scale2x): 2 passes = 64 per voxel
+PASSES = 3			# each pass splits every voxel in 8 with its outside edges rounded (a 3D Scale2x): 3 passes = 512 per voxel
 UP = 2 ** PASSES
 
 # vox: the file in Blood's pk3. parts: name -> (x0, x1, y0, y1, z0, z1) inclusive, voxel coordinates. grip: (y, z) voxel.

@@ -10,7 +10,7 @@ pack is not needed: this set carries its own copies of his meshes.
 ## Gun Look
 
 Gun Look, at the top of the options menu, switches every gun between its own model and a cube gun made from Blood's own
-pickup voxels (Monolith's, as ZBloody Hell ships them), each voxel split 64 ways with its edges rounded and every colour
+pickup voxels (Monolith's, as ZBloody Hell ships them), each voxel split 512 ways with its edges rounded and every colour
 kept. Both looks are in the one pk3 and each reloads against its own measurements; a gun changes look when the off hand
 is empty and it is not firing. `tools/cube_guns.py` makes the meshes (`meshes/cube/`), reading the voxels from the parent
 pk3 (`BLOOD_PK3`); `python3 tools/build.py` builds the cube tree too and merges it in (`tools/lib/lookmerge.py`).
