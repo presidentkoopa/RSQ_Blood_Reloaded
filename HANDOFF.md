@@ -29,3 +29,5 @@ Blood's own pickup voxels (ZBloody Hell's KVX, read from the pk3 at build time):
 edges rounded, every colour kept. Faces: Tommy Gun 24910, Incinerator 11616, Tesla 6908, Sawed Off 6619, Flare Gun 5033.
 build.py builds the cube tree and merges it in (tools/lib/lookmerge.py, sprites QZ + the gun's two letters); gun.zs CheckLook,
 rsqbl_look. Rig robot, both hands: Sawed Off 0 -> 2 and Tommy Gun 0 -> 50 by hand in both looks (robot_bl_orig, robot_bl_cube).
+
+Gun Look default is Cube (owner, 2026-12-16), Cube listed first in the menu. Next (owner): FX Lab: Guns looks on the cube guns (see Bloom HANDOFF).
