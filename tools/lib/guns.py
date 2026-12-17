@@ -37,7 +37,7 @@ def gun(key, **k): k['key'] = key; G[key] = k
 # The Pitchfork (Blood's Pitchfork Fire): no ammunition; a 2-tic wind-up, then Blood's own four short bullets and A_Punch (the
 # gun's melee path: angles -4, 4, 10 at 8, 8, 5 damage within 60, and 12 at 4 x 4 within 64), then 12 tics. In VR the trigger
 # stabs where the fork points (owner, 2026-12-17: the parent's damage and sounds, the rest ours). The model is ours.
-gun('pitchfork', cls='RSQBL_Pitchfork', parent='Pitchfork', spr='QBPF', tag='Pitchfork', slot=1, order=2400, flags='', base='RSQBL_ForkBase',
+gun('pitchfork', icon='PITCA0', cls='RSQBL_Pitchfork', parent='Pitchfork', spr='QBPF', tag='Pitchfork', slot=1, order=2400, flags='', base='RSQBL_ForkBase',
     msg='', obit='%o was poked by %k', puff='PitchforkPuff',
     reserve='None', loaded=None, cap=0, kind='direct', tics=12, auto=True,
     more={'rTics': '12', 'rAuto': 'true', 'rPreRefire': 'true', 'rPuff': "'PitchforkPuff'", 'rPreTics': '2', 'rMeleeShots': '4', 'rMeleePunch': 'true', 'rMeleeAng[0]': '-4', 'rMeleeAng[1]': '4', 'rMeleeAng[2]': '10', 'rMeleeAng[3]': '12',

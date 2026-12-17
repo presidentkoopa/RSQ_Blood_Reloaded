@@ -58,3 +58,6 @@ Agent C pass (2026-12-17). Owner rule (VR_WEAPONSET_LESSONS.md section 0): paren
 - Models for the three: Blood's own voxels (SPRY, LLSPA) in both looks, the Pitchfork ours.
 - Left: Voodoo Doll, the dynamite family (TNT bundle, proximity, remote; they stand down for RSQ Grenade like the series' grenades),
   the Spray Can's and Life Leech's alt fires.
+
+RSQ Wheel (owner, 2026-12-17: every weapon on the Wheel): each class names the parent's own pickup art as Inventory.Icon (our
+weapons spawn on TNT1 and draw their model at run time, so the Wheel had no card art); the Pitchfork its first-person sprite.
