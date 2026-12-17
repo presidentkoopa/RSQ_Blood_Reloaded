@@ -1,0 +1,18 @@
+# HANDOFF (2026-12-16)
+
+0.1: five guns (Sawed Off, Tommy Gun, Flare Gun, Incinerator, Tesla Cannon) built from tools/lib/guns.py on the code of
+RSQ Golden Souls Reloaded (prefix RSQBL). One rig run on doom2 + ZBloody Hell 0b/0c/0d + RSQ Grenade, god mode
+(no RSQ Controls in rig runs: its first-start questions pause the game): loads with no script error; every gun fired
+its own Blood sound and shot (ShotgunCasing, TommygunCasing, FlareFire, NapalmRocket2, TeslaProjectile); alts: sawed-off
+last barrel, tommy spray (about 32 shots in 50 tics), eight FlareAlt2 once, one NapalmRocketAlt1, TESLWI wind-up then
+one TeslaBallBig; reloads start (break open, drum out); kick on every gun; Dual: the off-hand sawed-off fired;
+RSQ Grenade threw. Not shown: a whole hand reload to full, left hand.
+
+New in the gun code for Blood: ALT_SPRAY, rAltCount ring shots, rAltOnce, rFloorSpr (the parent's pickup voxel on the
+floor), mesh.py cut (loose pieces of a surface as parts: the tommy drum and cocking knob). Empty guns click once a pull.
+
+Choices the owner may change: tommy drum 50 rounds; reload sounds from RS Combat FX (tools/lib/guns.py SOUNDS); real
+lengths sawed-off 56, tommy 86, flare 25, incinerator 78, tesla 92 cm; Guns Akimbo twins map to the same VR gun.
+
+Next: Pitchfork (VR contact melee), dynamite family (the series' throw), spray can, Life Leech, voodoo doll; a hand-
+reload rig test; then Bloom, which reuses these guns.

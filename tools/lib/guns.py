@@ -1,0 +1,85 @@
+"""guns.py: the set's one gun table. MESH: how each source mesh becomes gun-frame parts. GUN: what each gun is and does
+(numbers are ZBloody Hell's own, actors/Weapons/*.txt of v1915)."""
+import os
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+M = os.path.join(REPO, 'meshes') + '/'
+
+# src, frame: the MD3 and its frame. length_cm: the real length the mesh is scaled to (x extent of the surfaces not in
+# not_length). grip: the controller's place in the normalised frame (cm: x from the rear end, y from the bore's middle,
+# z from the lowest point). parts: part name -> source surface indices; what is left over is the body.
+MESH = {
+ 'sawedoff': dict(src=M + 'shotgun/shotgun.md3', frame=3, length_cm=56.0, not_length=[2, 3], drop=[3], grip=(14.7, 0, 1.5),
+                  parts={'barrels': [1], 'shell': [2]}),
+ # the drum and the cocking knob are loose pieces inside surface 0 (mesh.py cut): new surfaces 10 and 11
+ 'tommygun': dict(src=M + 'tommygun/tommygun.md3', frame=3, length_cm=86.0, grip=(35.5, 0, 11.0),
+                  cut={10: (0, (44.0, 51.5, -12, 12, -1, 23)), 11: (0, (31.5, 34.0, -1.5, 1.5, 25.5, 29))},
+                  parts={'mag': [10], 'bolt': [11]}),
+ 'flaregun': dict(src=M + 'flaregun/flaregun.md3', frame=3, length_cm=25.0, grip=(5.7, 0, 3.3), parts={}),
+ 'napalm':   dict(src=M + 'napalm/napalm.md3', frame=3, length_cm=78.0, grip=(17.6, 0, 8.6), parts={}),
+ 'tesla':    dict(src=M + 'teslagun/teslagun.md3', frame=4, length_cm=92.0, grip=(20.0, 0, 7.0), parts={}),
+}
+
+# which texture a surface wears when the MD3 does not say
+SKIN = {'napalm': {None: 'napalm1.png'}, 'tesla': {None: 'tesla1.png'}}
+BODY_SKIN = {}
+
+# ---- what each gun is and does -------------------------------------------------------------------------------------
+# parent: ZBloody Hell's class. slot / order: its Player.WeaponSlot and SelectionOrder. reserve / loaded: its ammo classes.
+# fire: its A_FireBullets (spread x, spread y, pellets, damage) or its projectile. tics: its whole fire time.
+# hold: the off hand's hold frame for the part it carries (lib/holds.py).  buzz: kick haptics (strength, tics, both hands).
+G = {}
+def gun(key, **k): k['key'] = key; G[key] = k
+
+gun('sawedoff', floor='SOSP', cls='RSQBL_Sawedoff', parent='Sawedoff', spr='QBSO', tag='Sawed Off', slot=3, order=80, flags='',
+    msg='You got the Sawed off!', obit="%o chewed on %k's Sawed off.", puff='ZBBulletPuff',
+    reserve='Shell', loaded=None, cap=2, kind='break', per_load=0, hold='X', held='shell',
+    bullets=('dsSAWFIR', 7.2, 6.4, 10, 5), tics=9, auto=False, casing=None, break_case='ShotgunCasing',
+    alt=('ALT_BOTH', dict(rAltSpreadXY=7.2, rAltSpreadZ=6.4, rAltBullets=20, sFireBoth='"SAWNALT"')),
+    snd=dict(open='rsqbl/breakopen', close='rsqbl/breakclose', load='rsqbl/shellin', eject='rsqbl/shellout', draw='rsqbl/draw'),
+    kick=0.04, buzz=(0.8, 8, True), dual='Sawed Off', also=['DoubleSawedoff'])
+gun('tommygun', floor='TOMP', cls='RSQBL_Tommygun', parent='Tommygun', spr='QBTG', tag='Tommy Gun', slot=4, order=200, flags='',
+    msg='You got the Tommy Gun!', obit="%o sung %k's tommy tune", puff='ZBulletPuffT',
+    reserve='Clip', loaded=None, cap=50, kind='mag', hold='A', held='mag', bolt_travel=5.0, lock_back=False,
+    bullets=('weapons/chngun', 4.0, 3.0, 1, 6), tics=3, auto=True, casing='TommygunCasing', case_flat='TommygunCasing', eject='right',
+    alt=('ALT_SPRAY', dict(rAltSpreadXY=12.0, rAltSpreadZ=1.8, rAltBullets=1, rAltTics=2)),
+    snd=dict(magout='rsqbl/magout', magin='rsqbl/magin', back='rsqbl/boltback', fwd='rsqbl/boltfwd', draw='rsqbl/draw'),
+    kick=0.012, buzz=(0.4, 3, False), dual='Tommy Gun', also=['DoubleTommyGun'])
+gun('flaregun', floor='FGRN', cls='RSQBL_FlareGun', parent='FlareGun', spr='QBFG', tag='Flare Gun', slot=2, order=80, flags='',
+    msg='Picked up Flare Gun', obit="%o was cooked by %k's Flare Gun.",
+    reserve='Flares', loaded=None, cap=0, kind='direct',
+    missile=('dsFLRFIR', 'FlareFire'), tics=18, auto=False,
+    alt=('ALT_MISSILE', dict(rAltProjectile="'FlareAlt2'", rAltCost=8, rAltTics=23, rAltInTics=3, rAltCount=8, rAltRingYaw=8.0, rAltRingPitch=16.0,
+                             rAltOnce='true', sAlt='"dsFLRFIR"')),
+    snd=dict(draw='rsqbl/draw'), kick=0.03, buzz=(0.6, 6, False), dual='Flare Gun', also=['DoubleFlareGun'])
+gun('napalm', floor='NLAG', cls='RSQBL_Napalm', parent='NapalmLauncher', spr='QBNL', tag='Incinerator', slot=5, order=900, flags='',
+    msg='You got the Incinerator!', obit='%k Blew %o with napalm',
+    reserve='GasolineCan', loaded=None, cap=0, kind='direct',
+    missile=('dsnapalm', 'NapalmRocket2'), tics=17, auto=False,
+    alt=('ALT_MISSILE', dict(rAltProjectile="'NapalmRocketAlt1'", rAltCost=12, rAltTics=21, rAltInTics=1, rAltOnce='true', sAlt='"dsnaplm2"')),
+    snd=dict(draw='rsqbl/draw'), kick=0.05, buzz=(0.9, 10, True), dual='Incinerator', also=['DoubleNapalmLauncher'])
+gun('tesla', floor='TSPI', cls='RSQBL_Tesla', parent='TeslaRifle', spr='QBTS', tag='Tesla Cannon', slot=8, order=75, flags='',
+    msg='Picked up Tesla Cannon', obit='%o was overcharged by %k.',
+    reserve='TeslaCharge', loaded=None, cap=0, kind='direct',
+    missile=('TESLFIR', 'TeslaProjectile'), tics=3, auto=True,
+    alt=('ALT_MISSILE', dict(rAltProjectile="'TeslaBallBig'", rAltCost=35, rAltTics=16, rAltInTics=38, rAltOnce='true', sAlt='"TESLWIX"', sAltIn='"TESLWI"')),
+    snd=dict(draw='rsqbl/draw'), kick=0.015, buzz=(0.45, 3, False), dual='Tesla Cannon', also=['DoubleTesla'])
+ORDER = ['sawedoff', 'tommygun', 'flaregun', 'napalm', 'tesla']
+
+# the set's own sounds, where ZBloody Hell has none for the action: RS CombatFX (rs_combatfx/sounds/<file>)
+SOUNDS = {
+ 'rsqbl/dry': 'shared/dry/DRYFIRE.wav',
+ 'rsqbl/magout': 'rifle/magout/LMGOUT.ogg',
+ 'rsqbl/magin': 'rifle/magin/LMGIN.ogg',
+ 'rsqbl/boltback': 'shared/cycle/RCOCK.ogg',
+ 'rsqbl/boltfwd': 'shared/cycle/RCOCK.ogg',
+ 'rsqbl/breakclose': 'breakaction/close/DSDBCLS.ogg',
+ 'rsqbl/shellin': 'breakaction/unsorted/SSGINS1.ogg',
+ 'rsqbl/shellout': 'breakaction/open/SSGOPEN2.ogg',
+ 'rsqbl/draw': 'shared/draw/WEAPDRAW.ogg',
+ 'rsqbl/breakopen': 'breakaction/open/SSGOPEN.ogg',
+ 'rsqbl/railon': 'pistol/magin/PSRLFIN.ogg',
+ 'rsqbl/pouch': 'pistol/pickup/PISTPKUP.wav',
+ 'rsqbl/magfloor': 'pistol/magdrop/DeagleMagToss.wav',
+ 'rsqbl/kick': 'melee/unsorted/SWING1.ogg',
+ 'rsqbl/kickhit': 'melee/unsorted/PUNCH.ogg',
+}

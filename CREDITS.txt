@@ -1,0 +1,12 @@
+RSQ Blood Reloaded: credits
+
+ZBloody Hell (the parent mod this set runs on): LordOZ_98 (programming, mapping, new ZBloody Hell additions), Pegg
+(ZBloodX Unofficial Addon improvements), Ivan (ZBloodX base for the Unofficial Addon), Joseph Otey and J.S Graham (the
+original ZBlood base), Luigis and the others named in ZBloody Hell's CREDITS.txt. Blood's art and sounds are Monolith's.
+
+VR weapon meshes and their textures (meshes/): iAmErmac's ZBloody Hell VR weapons pack.
+Reload, draw and dry-fire sounds: RS Combat FX (presidentkoopa's library).
+Code: built on RSQ Golden Souls Reloaded and BD22 VR Reloaded (presidentkoopa).
+
+No licence or redistribution text came with ZBloody Hell or with Ermac's pack. The set ships none of ZBloody Hell's
+files and plays its sounds by name; it does carry copies of five of Ermac's meshes and textures.
