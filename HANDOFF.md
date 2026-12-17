@@ -61,3 +61,7 @@ Agent C pass (2026-12-17). Owner rule (VR_WEAPONSET_LESSONS.md section 0): paren
 
 RSQ Wheel (owner, 2026-12-17: every weapon on the Wheel): each class names the parent's own pickup art as Inventory.Icon (our
 weapons spawn on TNT1 and draw their model at run time, so the Wheel had no card art); the Pitchfork its first-person sprite.
+
+Rig status (2026-12-17, owner: no more rig launches without his permission): c_blood (all reloads both hands, every weapon both
+looks) and c_blood2 (Pitchfork 5 stabs / 70 tics, Life Leech 12-13 shots) pass; w_blood: Wheel 10 cards for 8 weapons. The
+last build (Icon lines) was loaded by w_blood only.
