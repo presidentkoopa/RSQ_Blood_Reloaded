@@ -38,3 +38,23 @@ Gun loaded and chambered, never saw its trigger press: the rig's slow software G
 Actions and menus (2026-12-17): Auto Slide Release is off by default (series standard): after a dry reload the off hand pulls
 the charging handle, slide or bolt; the rig robot racks every such gun in both hands and it chambers and fires. The Test and
 Debug page now shows its tooltips (it lacked the tooltip menu class).
+
+Agent C pass (2026-12-17). Owner rule (VR_WEAPONSET_LESSONS.md section 0): parent's sounds and damage exact, the rest ours; choices noted here.
+- Tommy Gun: open bolt (A_OPEN), as a real Thompson: cocked once, stays back between shots; after a dry reload the hand cocks it.
+- Shared gun code (also GS and Bloom, identical): DirectReady / CustomAttack / DirectSpend / AfterShot hooks, missile random spread
+  (rMisAngRnd, rMisPitRnd, rMisOfsRnd, rMisHgtRnd as the parent's A_FireCustomMissile), bursts (rBurst, rBurstRest), the fire sound
+  every N shots (rSoundEvery) and cut on release (rStopOnRelease), a parent-exact melee path (up to four A_FireBullets + A_Punch),
+  a shot counter for the rig. special.zs holds the weapons whose own code is more than a gun's.
+- Spray Can (new): SprayCanFire every 3 tics, +-1 spread, Spray/ALT at the start and every 20 bursts, cut on release; the near burn
+  is BloodyHell.acs script 617 ported (RSQBL_Burn: after 15 bursts a target within 280 units ahead burns 5 every 9 tics, 29 times,
+  after 14 tics). Choice: held upright, the nozzle on top. Not ported: its alt (the lit can thrown, power held) - left for a
+  later pass; the empty can is not taken away (the parent's Pitchfork did that through RemoveSpray).
+- Life Leech (new): 10-tic wind-up with LLFire, LifeLeechShot every 5 tics, +-8 / +-4 spread, light and twinkles; cost is script 603
+  ported (one Essence, or with none 4 Spirit Armor and 2 of your health). Choices: held like a wand, skull forward (aimed with the
+  staff); dual off by default. Not ported: its alt (planted as a sentry: the parent keeps that in ACS globals) - later pass.
+- Pitchfork (new): Blood's own stab (2-tic wind-up, four short bullets at its angles, damage and range, A_Punch, 12 tics). Choices:
+  the trigger stabs where the fork points; the model is ours (no side view exists), from its first-person sprite's colours
+  (tools/cube_guns.py pitchfork_model); dual off by default.
+- Models for the three: Blood's own voxels (SPRY, LLSPA) in both looks, the Pitchfork ours.
+- Left: Voodoo Doll, the dynamite family (TNT bundle, proximity, remote; they stand down for RSQ Grenade like the series' grenades),
+  the Spray Can's and Life Leech's alt fires.
