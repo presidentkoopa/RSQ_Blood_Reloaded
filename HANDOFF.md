@@ -1,5 +1,14 @@
 # HANDOFF (2026-12-16)
 
+## UNDONE (next session, 2026-12-17 05:00; owner's order: GNRC, WoS, then the rest)
+- Today's code is built and audited but NOT loaded in the engine: gun.zs AltHas/AltSpend, Flare Gun break action (one
+  flare; starburst = the loaded flare and 7 from the reserve), Incinerator fuel canister (50), Tesla Cannon coil-housing
+  battery (100). Load check, then `python3 tools/build.py --pk3`, deliver.
+- Engine launches need the owner's word each time (owner 2026-12-17: "code fixes only"; auto mode blocked a launch). Ask
+  for one batched load check, then build the pk3 and deliver to C:\Users\Command\Desktop\WEAPONTEST.
+- The rig robot does not know a tank with nothing to rack (A_NONE) or the battery going in downward. Teach it first.
+- No reload by design (owner): Pitchfork (melee), Spray Can, Life Leech.
+
 2026-12-17, the owner's charter (moving parts and a real hand reload on every gun with ammo; melee and the Spray Can
 don't reload, owner): Flare Gun breaks open for one flare (barrel cut from the mesh; the flare is Bloom's
 tools/make_flare_shell.py output; the starburst: the loaded flare and 7 from the reserve); Incinerator: its fuel canister
