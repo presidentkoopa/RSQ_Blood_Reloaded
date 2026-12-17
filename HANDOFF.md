@@ -1,5 +1,12 @@
 # HANDOFF (2026-12-16)
 
+2026-12-17, the owner's charter (moving parts and a real hand reload on every gun with ammo; melee and the Spray Can
+don't reload, owner): Flare Gun breaks open for one flare (barrel cut from the mesh; the flare is Bloom's
+tools/make_flare_shell.py output; the starburst: the loaded flare and 7 from the reserve); Incinerator: its fuel canister
+(50); Tesla Cannon: the coil housing on top is the battery (100). Alt costs paid from what is loaded (gun.zs AltHas /
+AltSpend, shared with Golden Souls and Bloom). mesh.py merges a second MD3 (Bloom's). Built and audited; not yet loaded
+in the engine.
+
 0.1: five guns (Sawed Off, Tommy Gun, Flare Gun, Incinerator, Tesla Cannon) built from tools/lib/guns.py on the code of
 RSQ Golden Souls Reloaded (prefix RSQBL). One rig run on doom2 + ZBloody Hell 0b/0c/0d + RSQ Grenade, god mode
 (no RSQ Controls in rig runs: its first-start questions pause the game): loads with no script error; every gun fired

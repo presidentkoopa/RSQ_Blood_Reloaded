@@ -51,12 +51,12 @@ Numbers and behaviour from ZBloody Hell's own code (`tools/lib/guns.py` reads th
 | Slot | Weapon | Fire | Second trigger | Holds | Reload by hand |
 |---|---|---|---|---|---|
 | 1 | **Pitchfork** | Blood's own stab where the fork points; hold to stab again | - | - | - |
-| 2 | **Flare Gun** | a flare | **starburst**: eight flares at once | your flares | no reload, as in Blood |
+| 2 | **Flare Gun** | a flare | **starburst**: eight flares at once, the loaded flare and 7 more | 1 | breaks open, one flare, flick it shut |
 | 3 | **Sawed Off** | one barrel | **both barrels** | 2 | breaks open, a shell into each barrel, flick it shut |
 | 4 | **Tommy Gun** | automatic, open bolt (a real Thompson's) | **the sweeping spray** | 50 | the drum, then cock the bolt if it ran dry |
-| 5 | **Incinerator** | napalm | **the napalm bomb**, 12 cans | your gasoline | no reload, as in Blood |
+| 5 | **Incinerator** | napalm | **the napalm bomb**, 12 from the canister | 50 | the fuel canister under it |
 | 7 | **Spray Can** | the burning spray, while held | - | your cans | - |
-| 8 | **Tesla Cannon** | tesla bolts | **the charged ball** after its wind-up, 35 charges | your charges | no reload, as in Blood |
+| 8 | **Tesla Cannon** | tesla bolts | **the charged ball** after its wind-up, 35 from the battery | 100 | the coil housing on top lifts out: the battery |
 | 9 | **Life Leech** | winds up, then streams; costs Essence, or Spirit Armor and your health | - | - | - |
 
 <p align="right"><a href="#install">top &uarr;</a></p>
@@ -169,7 +169,7 @@ Options > Blood VR Weapons. Every row has its tooltip in the menu.
 
 <a name="progress"></a><img src="docs/img/h2_progress.gif" alt="Progress">
 
-**About 70% of the pack's plan, 2026-12-17.**
+**About 80% of the pack's plan, 2026-12-17.**
 
 | | |
 |---|---|

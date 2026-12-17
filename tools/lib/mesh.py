@@ -31,6 +31,8 @@ def normalise(spec):
     """the source mesh turned to +x muzzle / +z up, scaled to its real length, rear end at x 0, lowest point z 0, y centred on
     the bore. Returns the surfaces (cm)."""
     S = read_md3(spec['src'], spec.get('frame', 0))
+    for idx, path in spec.get('merge', {}).items():		# another MD3 in the same frame: its surfaces join under index idx (Bloom's)
+        for k, m in enumerate(read_md3(path, 0)): m['index'] = idx + k; S.append(m)
     S = [s for s in S if s['index'] not in spec.get('drop', ()) and len(s['tris']) and np.ptp(s['xyz'], axis=0).max() > 1e-6]
     R = np.eye(3)
     if spec.get('pitch_deg') is not None: R = rot_y(math.radians(spec['pitch_deg']))

@@ -30,12 +30,12 @@ GUNS = {
  'pitchfork': dict(forge='pitchfork', parts={}, grip=(0, 0)),
  'sawedoff': dict(vox='voxels/SOSPA.KVX', parts={'barrels': (0, 99, 26, 99, 0, 99)}, grip=(8, 8), shell=True),
  'tommygun': dict(vox='voxels/TOMPA.dat', parts={'mag': (0, 99, 69, 79, 7, 99), 'bolt': (10, 17, 38, 46, 0, 1)}, grip=(55, 15)),
- 'flaregun': dict(vox='voxels/FGRNA.dat', parts={}, grip=(6, 12)),
- 'napalm':   dict(vox='voxels/NLAG.dat', parts={}, grip=(8, 12)),
+ 'flaregun': dict(vox='voxels/FGRNA.dat', parts={'barrels': (0, 99, 21, 99, 0, 5)}, grip=(6, 12), flare=25.0),	# the barrel tips down; a flare to hold
+ 'napalm':   dict(vox='voxels/NLAG.dat', parts={'mag': (0, 99, 33, 58, 7, 15)}, grip=(8, 12)),	# the fuel canister under the barrel
  # held upright, the nozzle on top (no turn); the Life Leech turned like a wand, the skull forward (zfwd: KVX z becomes along)
  'spraycan':  dict(vox='voxels/SPRY.dat', parts={}, grip=(6, 20)),
  'lifeleech': dict(vox='voxels/LLSPA.dat', parts={}, grip=(36, 9), turn='zfwd'),
- 'tesla':    dict(vox='voxels/TSPIA.dat', parts={}, grip=(14, 14)),
+ 'tesla':    dict(vox='voxels/TSPIA.dat', parts={'mag': (0, 99, 19, 39, 0, 11)}, grip=(14, 14)),	# the copper coil housing: the battery
 }
 
 
@@ -103,6 +103,10 @@ def voxel_model(key, g):
         top = zs / 4.0 + 0.6 * UP
         m.cyl(0.5 * UP, 2.4 * UP, 0.0, top, 0.32 * UP, (170, 30, 26), size=0.25, edge=0.25)
         m.cyl(0.25 * UP, 0.75 * UP, 0.0, top, 0.34 * UP, (200, 160, 70), size=0.25, edge=0.25)
+    if g.get('flare'):		# the Flare Gun's flare to hold (12-gauge size: 7 x 2.4 cm), red hull and brass head, by the stock
+        cm = ys / 4.0 / g['flare']; m.part = 'flare'; top = zs / 4.0 + 1.5 * cm
+        m.cyl(0.5 * cm, 7.5 * cm, 0.0, top, 1.2 * cm, (170, 30, 26), size=0.25, edge=0.25)
+        m.cyl(0.3 * cm, 1.5 * cm, 0.0, top, 1.3 * cm, (200, 160, 70), size=0.25, edge=0.25)
     joined = forge_sprite.join_blocks(m)
     m.vox_px = lambda vy, vz, zs=zs: (vy * UP / 4.0, 0.0, (zs - 1 - vz * UP + 0.5) / 4.0)
     m.notes.append('%s: %d x %d x %d voxels, %d filled, %d blocks joined' % (g['vox'], xs, ys, zs, len(filled), joined))
@@ -165,7 +169,10 @@ def write(key, m):
 
 def main():
     os.makedirs(OUT, exist_ok=True); info = {}
+    only = [k for k in os.environ.get('ONLY', '').split(',') if k]		# ONLY=flaregun,napalm: remake just these
+    if only: info = json.load(open(os.path.join(OUT, 'cube_parts.json')))
     for key, g in GUNS.items():
+        if only and key not in only: continue
         m = pitchfork_model() if g.get('forge') == 'pitchfork' else voxel_model(key, g); t, nf = write(key, m)
         pts = np.array([c for f in m.faces() for c in f[1]]); lo, hi = pts.min(0), pts.max(0)
         gx, gy, gz = m.vox_px(*g['grip'])
