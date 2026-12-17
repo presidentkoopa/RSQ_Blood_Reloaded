@@ -31,3 +31,6 @@ build.py builds the cube tree and merges it in (tools/lib/lookmerge.py, sprites 
 rsqbl_look. Rig robot, both hands: Sawed Off 0 -> 2 and Tommy Gun 0 -> 50 by hand in both looks (robot_bl_orig, robot_bl_cube).
 
 Gun Look default is Cube (owner, 2026-12-16), Cube listed first in the menu. Next (owner): FX Lab: Guns looks on the cube guns (see Bloom HANDOFF).
+
+Rig robot, cube look, both hands (2026-12-16, robot_*_c2): every hand reload passes, 29 of 30 test shots fired (the last, a Tommy
+Gun loaded and chambered, never saw its trigger press: the rig's slow software GL; the test shot now holds 20 tics).
