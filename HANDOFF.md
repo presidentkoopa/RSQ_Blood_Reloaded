@@ -16,3 +16,6 @@ lengths sawed-off 56, tommy 86, flare 25, incinerator 78, tesla 92 cm; Guns Akim
 
 Next: Pitchfork (VR contact melee), dynamite family (the series' throw), spray can, Life Leech, voodoo doll; a hand-
 reload rig test; then Bloom, which reuses these guns.
+
+Reload by hand (2026-12-16): the rig robot (RSQ_UBQSeries tools/wskit/rig/run_robot.py) reloads every
+hand-reload gun from empty to full with the off hand, right- and left-handed, then fires. See that README for counts.
