@@ -1,0 +1,35 @@
+{
+ "title": "BLOOD VR",
+ "title_ramp": "red",
+ "head_ramp": "orange",
+ "heads": {
+  "install": "INSTALL",
+  "the-guns": "THE GUNS",
+  "reloading": "RELOADING",
+  "gun-look": "GUN LOOK",
+  "with-the-series": "WITH THE SERIES",
+  "options": "OPTIONS",
+  "progress": "PROGRESS",
+  "credits": "CREDITS"
+ },
+ "rule_lo": [
+  40,
+  10,
+  10
+ ],
+ "rule_hi": [
+  235,
+  60,
+  40
+ ],
+ "guns": [
+  "pitchfork",
+  "sawedoff",
+  "tommygun",
+  "flaregun",
+  "spraycan",
+  "napalm",
+  "tesla",
+  "lifeleech"
+ ]
+}
