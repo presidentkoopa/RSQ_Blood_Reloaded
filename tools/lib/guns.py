@@ -15,6 +15,10 @@ MESH = {
                   cut={10: (0, (44.0, 51.5, -12, 12, -1, 23)), 11: (0, (31.5, 34.0, -1.5, 1.5, 25.5, 29))},
                   parts={'mag': [10], 'bolt': [11]}),
  'flaregun': dict(src=M + 'flaregun/flaregun.md3', frame=3, length_cm=25.0, grip=(5.7, 0, 3.3), parts={}),
+ # weapons with no model of their own: their cube gun from Blood's voxel is the model in both looks (cube_parts.json grip)
+ 'pitchfork': dict(src=M + 'cube/pitchfork.md3', length_cm=110.0, cube_only=True, parts={}),
+ 'spraycan':  dict(src=M + 'cube/spraycan.md3', length_cm=6.5, cube_only=True, parts={}),
+ 'lifeleech': dict(src=M + 'cube/lifeleech.md3', length_cm=60.0, cube_only=True, parts={}),
  'napalm':   dict(src=M + 'napalm/napalm.md3', frame=3, length_cm=78.0, grip=(17.6, 0, 8.6), parts={}),
  'tesla':    dict(src=M + 'teslagun/teslagun.md3', frame=4, length_cm=92.0, grip=(20.0, 0, 7.0), parts={}),
 }
@@ -30,6 +34,17 @@ BODY_SKIN = {}
 G = {}
 def gun(key, **k): k['key'] = key; G[key] = k
 
+# The Pitchfork (Blood's Pitchfork Fire): no ammunition; a 2-tic wind-up, then Blood's own four short bullets and A_Punch (the
+# gun's melee path: angles -4, 4, 10 at 8, 8, 5 damage within 60, and 12 at 4 x 4 within 64), then 12 tics. In VR the trigger
+# stabs where the fork points (owner, 2026-12-17: the parent's damage and sounds, the rest ours). The model is ours.
+gun('pitchfork', cls='RSQBL_Pitchfork', parent='Pitchfork', spr='QBPF', tag='Pitchfork', slot=1, order=2400, flags='', base='RSQBL_ForkBase',
+    msg='', obit='%o was poked by %k', puff='PitchforkPuff',
+    reserve='None', loaded=None, cap=0, kind='direct', tics=12, auto=False,
+    more={'rTics': '12', 'rPuff': "'PitchforkPuff'", 'rPreTics': '2', 'rMeleeShots': '4', 'rMeleePunch': 'true', 'rMeleeAng[0]': '-4', 'rMeleeAng[1]': '4', 'rMeleeAng[2]': '10', 'rMeleeAng[3]': '12',
+          'rMeleeN[0]': '-1', 'rMeleeN[1]': '-1', 'rMeleeN[2]': '-1', 'rMeleeN[3]': '4', 'rMeleeDmg[0]': '8', 'rMeleeDmg[1]': '8', 'rMeleeDmg[2]': '5', 'rMeleeDmg[3]': '4',
+          'rMeleeFlags[0]': 'FBF_EXPLICITANGLE | FBF_NORANDOM', 'rMeleeFlags[1]': 'FBF_EXPLICITANGLE | FBF_NORANDOM', 'rMeleeFlags[2]': 'FBF_EXPLICITANGLE | FBF_NORANDOM', 'rMeleeFlags[3]': '0',
+          'rMeleeRange[0]': '60', 'rMeleeRange[1]': '60', 'rMeleeRange[2]': '60', 'rMeleeRange[3]': '64'},
+    snd=dict(draw='rsqbl/draw'), kick=0.02, buzz=(0.5, 4, False), dual='Pitchfork', dual_default=False)
 gun('sawedoff', floor='SOSP', cls='RSQBL_Sawedoff', parent='Sawedoff', spr='QBSO', tag='Sawed Off', slot=3, order=80, flags='',
     msg='You got the Sawed off!', obit="%o chewed on %k's Sawed off.", puff='ZBBulletPuff',
     reserve='Shell', loaded=None, cap=2, kind='break', per_load=0, hold='X', held='shell',
@@ -37,9 +52,10 @@ gun('sawedoff', floor='SOSP', cls='RSQBL_Sawedoff', parent='Sawedoff', spr='QBSO
     alt=('ALT_BOTH', dict(rAltSpreadXY=7.2, rAltSpreadZ=6.4, rAltBullets=20, sFireBoth='"SAWNALT"')),
     snd=dict(open='rsqbl/breakopen', close='rsqbl/breakclose', load='rsqbl/shellin', eject='rsqbl/shellout', draw='rsqbl/draw'),
     kick=0.04, buzz=(0.8, 8, True), dual='Sawed Off', also=['DoubleSawedoff'])
+# the Tommy Gun fires from an open bolt, as a real Thompson does (owner's list, 2026-12-16): cock it once, it stays back
 gun('tommygun', floor='TOMP', cls='RSQBL_Tommygun', parent='Tommygun', spr='QBTG', tag='Tommy Gun', slot=4, order=200, flags='',
     msg='You got the Tommy Gun!', obit="%o sung %k's tommy tune", puff='ZBulletPuffT',
-    reserve='Clip', loaded=None, cap=50, kind='mag', hold='A', held='mag', bolt_travel=5.0, lock_back=False,
+    reserve='Clip', loaded=None, cap=50, kind='mag', action='A_OPEN', hold='A', held='mag', bolt_travel=5.0, lock_back=False,
     bullets=('weapons/chngun', 4.0, 3.0, 1, 6), tics=3, auto=True, casing='TommygunCasing', case_flat='TommygunCasing', eject='right',
     alt=('ALT_SPRAY', dict(rAltSpreadXY=12.0, rAltSpreadZ=1.8, rAltBullets=1, rAltTics=2)),
     snd=dict(magout='rsqbl/magout', magin='rsqbl/magin', back='rsqbl/boltback', fwd='rsqbl/boltfwd', draw='rsqbl/draw'),
@@ -51,6 +67,23 @@ gun('flaregun', floor='FGRN', cls='RSQBL_FlareGun', parent='FlareGun', spr='QBFG
     alt=('ALT_MISSILE', dict(rAltProjectile="'FlareAlt2'", rAltCost=8, rAltTics=23, rAltInTics=3, rAltCount=8, rAltRingYaw=8.0, rAltRingPitch=16.0,
                              rAltOnce='true', sAlt='"dsFLRFIR"')),
     snd=dict(draw='rsqbl/draw'), kick=0.03, buzz=(0.6, 6, False), dual='Flare Gun', also=['DoubleFlareGun'])
+# The Spray Can (actors/Weapons/SprayCan.txt): a SprayCanFire every 3 tics while held, the angle and side and height each
+# +-1, Spray/ALT at the start and every 20 bursts, cut on release; the near burn (script 617) is special.zs RSQBL_SprayBase.
+gun('spraycan', floor='SPRY', cls='RSQBL_SprayCan', parent='Spraycan', spr='QBSC', tag='Spray Can', slot=7, order=600, flags='', base='RSQBL_SprayBase',
+    msg='Picked up an Aerosol Can', obit="%o was toasted by %k's Aerosol Can!",
+    reserve='SprayCanister', loaded=None, cap=0, kind='direct', muzzle_top=True,
+    missile=('Spray/ALT', 'SprayCanFire'), tics=3, auto=True,
+    more=dict(rMisAngRnd='1.0', rMisOfsRnd='1.0', rMisHgtRnd='1.0', rSoundEvery='20', rStopOnRelease='true'),
+    snd=dict(draw='rsqbl/draw'), kick=0.0, buzz=(0.2, 3, False), dual='Spray Can')
+# The Life Leech (actors/Weapons/LifeLeech.txt): a 10-tic wind-up with LLFire, then a LifeLeechShot every 5 tics, +-8 degrees
+# across and +-4 up and down; its cost (script 603), light and twinkles are special.zs RSQBL_LeechBase. Held like a wand,
+# the skull forward.
+gun('lifeleech', floor='LLSP', cls='RSQBL_LifeLeech', parent='LifeLeech', spr='QBLL', tag='Life Leech', slot=9, order=500, flags='', base='RSQBL_LeechBase',
+    msg='Picked up the Life Leech', obit="%o had %p soul sucked dry by %k.",
+    reserve='EssencePower', loaded=None, cap=0, kind='direct',
+    missile=('', 'LifeLeechShot'), tics=5, auto=True,
+    more=dict(rMisAngRnd='8.0', rMisPitRnd='4.0', rPreTics='10', sPre='"LLFire"'),
+    snd=dict(draw='rsqbl/draw'), kick=0.01, buzz=(0.4, 4, False), dual='Life Leech', dual_default=False)
 gun('napalm', floor='NLAG', cls='RSQBL_Napalm', parent='NapalmLauncher', spr='QBNL', tag='Incinerator', slot=5, order=900, flags='',
     msg='You got the Incinerator!', obit='%k Blew %o with napalm',
     reserve='GasolineCan', loaded=None, cap=0, kind='direct',
@@ -63,7 +96,7 @@ gun('tesla', floor='TSPI', cls='RSQBL_Tesla', parent='TeslaRifle', spr='QBTS', t
     missile=('TESLFIR', 'TeslaProjectile'), tics=3, auto=True,
     alt=('ALT_MISSILE', dict(rAltProjectile="'TeslaBallBig'", rAltCost=35, rAltTics=16, rAltInTics=38, rAltOnce='true', sAlt='"TESLWIX"', sAltIn='"TESLWI"')),
     snd=dict(draw='rsqbl/draw'), kick=0.015, buzz=(0.45, 3, False), dual='Tesla Cannon', also=['DoubleTesla'])
-ORDER = ['sawedoff', 'tommygun', 'flaregun', 'napalm', 'tesla']
+ORDER = ['pitchfork', 'sawedoff', 'tommygun', 'flaregun', 'spraycan', 'napalm', 'tesla', 'lifeleech']
 
 # the set's own sounds, where ZBloody Hell has none for the action: RS CombatFX (rs_combatfx/sounds/<file>)
 SOUNDS = {
@@ -83,6 +116,15 @@ SOUNDS = {
  'rsqbl/kick': 'melee/unsorted/SWING1.ogg',
  'rsqbl/kickhit': 'melee/unsorted/PUNCH.ogg',
 }
+
+def _cube_grip():
+    import json
+    try: info = json.load(open(M + 'cube/cube_parts.json'))
+    except OSError: return
+    for key, spec in MESH.items():
+        if spec.get('cube_only') and key in info:
+            L = spec['length_cm']; f = info[key]['grip_frac']; spec['grip'] = (f[0] * L, 0, f[1] * L)
+_cube_grip()
 
 def cube_mesh():
     """THE CUBE LOOK's meshes (tools/cube_guns.py): same gun, same length, its own parts and grip."""

@@ -26,10 +26,15 @@ UP = 2 ** PASSES
 
 # vox: the file in Blood's pk3. parts: name -> (x0, x1, y0, y1, z0, z1) inclusive, voxel coordinates. grip: (y, z) voxel.
 GUNS = {
+ # the Pitchfork: ours, from its first-person sprite (pitchfork_model)
+ 'pitchfork': dict(forge='pitchfork', parts={}, grip=(0, 0)),
  'sawedoff': dict(vox='voxels/SOSPA.KVX', parts={'barrels': (0, 99, 26, 99, 0, 99)}, grip=(8, 8), shell=True),
  'tommygun': dict(vox='voxels/TOMPA.dat', parts={'mag': (0, 99, 69, 79, 7, 99), 'bolt': (10, 17, 38, 46, 0, 1)}, grip=(55, 15)),
  'flaregun': dict(vox='voxels/FGRNA.dat', parts={}, grip=(6, 12)),
  'napalm':   dict(vox='voxels/NLAG.dat', parts={}, grip=(8, 12)),
+ # held upright, the nozzle on top (no turn); the Life Leech turned like a wand, the skull forward (zfwd: KVX z becomes along)
+ 'spraycan':  dict(vox='voxels/SPRY.dat', parts={}, grip=(6, 20)),
+ 'lifeleech': dict(vox='voxels/LLSPA.dat', parts={}, grip=(36, 9), turn='zfwd'),
  'tesla':    dict(vox='voxels/TSPIA.dat', parts={}, grip=(14, 14)),
 }
 
@@ -52,6 +57,8 @@ def part_of(g, x, y, z):
 def voxel_model(key, g):
     k = read_vox(g['vox']); xs, ys, zs = k.size
     col = {p: tuple(min(255, v * 4) for v in k.pal[c]) for p, c in k.vox.items()}
+    if g.get('turn') == 'zfwd':		# KVX z (down) becomes along the gun, its top (z = 0) at the muzzle; KVX y becomes down
+        col = {(x, zs - 1 - z, y): c for (x, y, z), c in col.items()}; ys, zs = zs, ys
     # fill the hollow inside: a cell inside the outline across (x) and down (z) takes the nearest outside voxel's colour
     rows = {}
     for (x, y, z) in col: rows.setdefault((y, z), []).append(x)
@@ -102,6 +109,27 @@ def voxel_model(key, g):
     return m
 
 
+def pitchfork_model():
+    """The Pitchfork: Blood has no side view of it (only its first-person sprite, sprites/Weapons/Pitchfork/PITCA0), so this is
+    ours, from that sprite: a wooden shaft thickening toward the head, an iron socket, a crossbar and four rusted tines, in
+    the sprite's own colours. Units: one main cube a centimetre before the build scales it to its length."""
+    m = forge.Model('pitchfork')
+    wood, wood2, dark = (103, 59, 38), (124, 84, 55), (46, 20, 14)
+    rust, rust2, edge = (90, 41, 22), (70, 30, 16), (136, 102, 76)
+    m.part = 'body'
+    m.cyl(0.0, 80.0, 0.0, 0.0, 1.5, wood, r1=2.1, size=0.25, edge=0.25)		# the shaft
+    for x in (6.0, 30.0, 55.0): m.cyl(x, x + 1.0, 0.0, 0.0, 1.6 + x / 200.0, wood2, size=0.25, edge=0.25)	# worn bands
+    m.cyl(-0.6, 0.0, 0.0, 0.0, 1.5, dark, size=0.25, edge=0.25)		# the butt
+    m.cyl(80.0, 86.0, 0.0, 0.0, 2.2, rust2, r1=1.4, size=0.25, edge=0.25)		# the socket
+    m.cyl(-9.5, 9.5, 86.5, 0.0, 0.8, rust, axis='y', size=0.25, edge=0.25)	# the crossbar
+    for y in (-9.0, -3.0, 3.0, 9.0):
+        m.cyl(86.0, 114.0, y, 0.0, 0.65, rust, r1=0.2, size=0.25, edge=0.25)	# a tine
+        m.cyl(86.0, 112.0, y, 0.45, 0.25, edge, r1=0.1, size=0.25, edge=0.25)	# its worn top edge
+    forge_sprite.join_blocks(m)
+    m.vox_px = lambda a, b: (25.0, 0.0, 0.0)		# held a third of the way up the shaft
+    return m
+
+
 def enc(n):
     x, y, z = n
     lat = int(round(math.atan2(y, x) * 255 / (2 * math.pi))) & 255 if (abs(x) > 1e-6 or abs(y) > 1e-6) else 0
@@ -138,7 +166,7 @@ def write(key, m):
 def main():
     os.makedirs(OUT, exist_ok=True); info = {}
     for key, g in GUNS.items():
-        m = voxel_model(key, g); t, nf = write(key, m)
+        m = pitchfork_model() if g.get('forge') == 'pitchfork' else voxel_model(key, g); t, nf = write(key, m)
         pts = np.array([c for f in m.faces() for c in f[1]]); lo, hi = pts.min(0), pts.max(0)
         gx, gy, gz = m.vox_px(*g['grip'])
         info[key] = dict(parts=t, faces=nf, grip_frac=((gx - lo[0]) / (hi[0] - lo[0]), (gz - lo[2]) / (hi[0] - lo[0])))
