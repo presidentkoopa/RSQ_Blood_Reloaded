@@ -18,7 +18,7 @@ from guns import G, ORDER, MESH
 CUBE = '--look' in sys.argv and sys.argv[sys.argv.index('--look') + 1] == 'cube'
 if CUBE:
     MESH = guns.MESH = guns.cube_mesh(); guns.SKIN = {}; guns.BODY_SKIN = {}
-VERSION = '0.1'
+VERSION = '0.2'
 CUBE_PRE = 'QZ'		# cube-look sprite names: QZ + the gun's two letters (no sprite of the parent's starts QZ)
 OUT = os.path.join(REPO, 'out', 'tree_cube' if CUBE else 'tree'); SRC = os.path.join(REPO, 'src')
 HUB = os.environ.get('RSQ_UBQ', '/home/claude/rsq_ubqseries')
